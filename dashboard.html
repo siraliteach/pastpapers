@@ -3,90 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search Engine Market Value & Analytics Dashboard</title>
+  <title>ExamSearch Analytics Dashboard</title>
   <script src="https://jsdelivr.net"></script>
   <script src="https://jsdelivr.net"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 1200px; margin: auto; }
-    .login-box { max-width: 380px; margin: 80px auto; background: #1e293b; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-    input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
-    button { width: 100%; padding: 12px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    button:hover { background: #2563eb; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 10px; }
-    .logout-btn { width: auto; background: #ef4444; padding: 8px 16px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 1100px; margin: auto; }
+    .login-box { max-width: 350px; margin: 80px auto; background: #1e293b; padding: 30px; border-radius: 12px; text-align: center; }
+    input { width: 100%; padding: 12px; margin: 12px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 12px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
     .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
     .card h3 { margin: 0; font-size: 14px; color: #94a3b8; }
-    .card p { margin: 10px 0 0; font-size: 28px; font-weight: bold; color: #38bdf8; }
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .card p { margin: 8px 0 0; font-size: 28px; font-weight: bold; color: #38bdf8; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 20px; }
     .chart-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
-    .chart-box h3 { margin-top: 0; font-size: 16px; color: #e2e8f0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
-    th { color: #94a3b8; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- LOGIN SCREEN -->
+  <!-- SIMPLE PASSWORD LOGIN -->
   <div id="loginSection" class="login-box">
-    <h2 style="margin-top:0;">Admin Dashboard Login</h2>
-    <input type="email" id="email" placeholder="Admin Email">
-    <input type="password" id="password" placeholder="Password">
-    <button onclick="login()">Login</button>
-    <p id="loginError" style="color:#f87171; font-size:14px;"></p>
+    <h2 style="margin-top:0;">🔒 Dashboard Password</h2>
+    <input type="password" id="passInput" placeholder="Password dalein (admin123)">
+    <button onclick="unlockDashboard()">Open Dashboard</button>
+    <p id="errMsg" style="color:#f87171; font-size:14px;"></p>
   </div>
 
   <!-- MAIN DASHBOARD -->
   <div id="dashboardSection" class="hidden">
     <div class="header">
-      <h1 style="margin:0; font-size:22px;">📊 Search Engine Analytics & Market Value</h1>
-      <div>
-        <button onclick="loadDashboard()" style="width:auto; background:#10b981; padding:8px 16px; margin-right:8px;">Refresh Data</button>
-        <button onclick="logout()" class="logout-btn">Logout</button>
-      </div>
+      <h1 style="margin:0; font-size:20px;">📊 ExamSearch Market Value Dashboard</h1>
+      <button onclick="loadData()" style="width:auto; background:#10b981; padding:8px 16px;">🔄 Refresh Data</button>
     </div>
 
-    <!-- 4 KPI CARDS -->
     <div class="cards">
       <div class="card"><h3>Total Page Views</h3><p id="totalViews">0</p></div>
-      <div class="card"><h3>Unique Visitors</h3><p id="uniqueVisitors">0</p></div>
+      <div class="card"><h3>Unique Students</h3><p id="uniqueVisitors">0</p></div>
       <div class="card"><h3>Total Searches</h3><p id="totalSearches">0</p></div>
       <div class="card"><h3>Avg. Answer Read Time</h3><p id="avgReadTime">0s</p></div>
     </div>
 
-    <!-- GRAPHS ROW 1 -->
     <div class="charts-grid">
-      <div class="chart-box">
-        <h3>📈 Daily Traffic Growth (Market Value Trend)</h3>
-        <canvas id="trafficChart"></canvas>
-      </div>
-      <div class="chart-box">
-        <h3>🔄 User Retention (New vs Returning)</h3>
-        <canvas id="retentionChart"></canvas>
-      </div>
+      <div class="chart-box"><h3>📈 Daily Traffic Growth</h3><canvas id="trafficChart"></canvas></div>
+      <div class="chart-box"><h3>🔄 New vs Returning Students</h3><canvas id="retentionChart"></canvas></div>
     </div>
 
-    <!-- GRAPHS ROW 2 -->
     <div class="charts-grid">
-      <div class="chart-box">
-        <h3>🔥 Top 10 Searched Keywords</h3>
-        <canvas id="topSearchesChart"></canvas>
-      </div>
-      <div class="chart-box">
-        <h3>📱 Device Breakdown & Funnel</h3>
-        <canvas id="funnelChart"></canvas>
-      </div>
+      <div class="chart-box"><h3>🔥 Top Searched Keywords</h3><canvas id="topSearchesChart"></canvas></div>
+      <div class="chart-box"><h3>🎯 User Funnel</h3><canvas id="funnelChart"></canvas></div>
     </div>
 
-    <!-- ZERO RESULT SEARCHES (CONTENT GAPS) -->
     <div class="chart-box">
-      <h3>⚠️ Zero-Result Searches (Missing Content Opportunities)</h3>
+      <h3>⚠️ Zero-Result Searches (Missing Questions)</h3>
       <table>
-        <thead><tr><th>Searched Keyword</th><th>Times Searched</th></tr></thead>
+        <thead><tr><th>Searched Keyword</th><th>Count</th></tr></thead>
         <tbody id="zeroResultsTable"></tbody>
       </table>
     </div>
@@ -94,50 +70,44 @@
 </div>
 
 <script>
-  // APNI SUPABASE KEYS YAHAN DALEIN
+  // 1. APNA URL AUR PUBLISHABLE KEY YAHAN DALEIN
   const SUPABASE_URL = 'https://xxamvjawryrhncbbtgxe.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_RDTceRLyOT-kekjAkgmTgw__cSQ5nwI';
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  
+  // 2. APNA DASHBOARD PASSWORD (Aap isay badal bhi saktay hain)
+  const DASHBOARD_PASSWORD = 'admin123';
 
+  let db = null;
   let charts = {};
 
-  // Check Login Status
-  async function checkUser() {
-    const { data: { session } } = await db.auth.getSession();
-    if (session) {
-      document.getElementById('loginSection').classList.add('hidden');
-      document.getElementById('dashboardSection').classList.remove('hidden');
-      loadDashboard();
+  function unlockDashboard() {
+    const entered = document.getElementById('passInput').value;
+    if (entered !== DASHBOARD_PASSWORD) {
+      document.getElementById('errMsg').innerText = 'Ghalat Password! Dobara koshish karein.';
+      return;
     }
-  }
-  checkUser();
-
-  async function login() {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    if (error) {
-      document.getElementById('loginError').innerText = error.message;
-    } else {
-      checkUser();
+    if (!SUPABASE_URL.startsWith('http')) {
+      alert('Error: Aapne abhi tak SUPABASE_URL sahi nahi dala hai!');
+      return;
     }
+    db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    document.getElementById('loginSection').classList.add('hidden');
+    document.getElementById('dashboardSection').classList.remove('hidden');
+    loadData();
   }
 
-  async function logout() {
-    await db.auth.signOut();
-    location.reload();
-  }
-
-  async function loadDashboard() {
+  async function loadData() {
     const { data: logs, error } = await db
       .from('search_logs')
       .select('*')
       .order('created_at', { ascending: true })
       .limit(10000);
 
-    if (error) return alert('Error loading data: ' + error.message);
+    if (error) {
+      alert('Database Error: ' + error.message);
+      return;
+    }
 
-    // 1. KPI Calculations
     const pageViews = logs.filter(l => l.event_type === 'page_view');
     const uniqueVis = new Set(pageViews.map(l => l.visitor_id)).size;
     const searches = logs.filter(l => l.event_type === 'search');
@@ -145,63 +115,40 @@
     const modalCloses = logs.filter(l => l.event_type === 'modal_close' && l.duration_sec > 0);
     
     const avgTime = modalCloses.length 
-      ? Math.round(modalCloses.reduce((a, b) => a + b.duration_sec, 0) / modalCloses.length) 
-      : 0;
+      ? Math.round(modalCloses.reduce((a, b) => a + b.duration_sec, 0) / modalCloses.length) : 0;
 
     document.getElementById('totalViews').innerText = pageViews.length;
     document.getElementById('uniqueVisitors').innerText = uniqueVis;
     document.getElementById('totalSearches').innerText = searches.length;
     document.getElementById('avgReadTime').innerText = avgTime + 's';
 
-    // 2. Daily Traffic Data
     const dailyMap = {};
     pageViews.forEach(v => {
       const date = new Date(v.created_at).toLocaleDateString();
       dailyMap[date] = (dailyMap[date] || 0) + 1;
     });
-
     renderChart('trafficChart', 'line', Object.keys(dailyMap), [{
-      label: 'Daily Visits',
-      data: Object.values(dailyMap),
-      borderColor: '#38bdf8',
-      backgroundColor: 'rgba(56, 189, 248, 0.2)',
-      fill: true,
-      tension: 0.3
+      label: 'Daily Visits', data: Object.values(dailyMap), borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.2)', fill: true
     }]);
 
-    // 3. New vs Returning Visitors
     const returningCount = pageViews.filter(v => v.is_returning).length;
-    const newCount = pageViews.length - returningCount;
-    renderChart('retentionChart', 'doughnut', ['New Visitors', 'Returning Visitors'], [{
-      data: [newCount, returningCount],
-      backgroundColor: ['#3b82f6', '#10b981']
+    renderChart('retentionChart', 'doughnut', ['New', 'Returning'], [{
+      data: [pageViews.length - returningCount, returningCount], backgroundColor: ['#3b82f6', '#10b981']
     }]);
 
-    // 4. Top 10 Searches
     const queryCounts = {};
-    searches.forEach(s => {
-      if (s.search_query) queryCounts[s.search_query] = (queryCounts[s.search_query] || 0) + 1;
-    });
+    searches.forEach(s => { if (s.search_query) queryCounts[s.search_query] = (queryCounts[s.search_query] || 0) + 1; });
     const sortedQueries = Object.entries(queryCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
     renderChart('topSearchesChart', 'bar', sortedQueries.map(q => q[0]), [{
-      label: 'Search Count',
-      data: sortedQueries.map(q => q[1]),
-      backgroundColor: '#8b5cf6'
+      label: 'Searches', data: sortedQueries.map(q => q[1]), backgroundColor: '#8b5cf6'
     }]);
 
-    // 5. Conversion Funnel (Views -> Searches -> Popup Opens)
-    renderChart('funnelChart', 'bar', ['Page Views', 'Searches', 'Answers Opened'], [{
-      label: 'User Journey',
-      data: [pageViews.length, searches.length, modalOpens.length],
-      backgroundColor: ['#38bdf8', '#f59e0b', '#10b981']
+    renderChart('funnelChart', 'bar', ['Views', 'Searches', 'Answers Opened'], [{
+      label: 'Count', data: [pageViews.length, searches.length, modalOpens.length], backgroundColor: ['#38bdf8', '#f59e0b', '#10b981']
     }]);
 
-    // 6. Zero Result Searches Table
-    const zeroSearches = searches.filter(s => s.results_count === 0);
     const zeroMap = {};
-    zeroSearches.forEach(z => {
-      if (z.search_query) zeroMap[z.search_query] = (zeroMap[z.search_query] || 0) + 1;
-    });
+    searches.filter(s => s.results_count === 0).forEach(z => { if (z.search_query) zeroMap[z.search_query] = (zeroMap[z.search_query] || 0) + 1; });
     const sortedZero = Object.entries(zeroMap).sort((a, b) => b[1] - a[1]);
     document.getElementById('zeroResultsTable').innerHTML = sortedZero.length 
       ? sortedZero.map(([q, c]) => `<tr><td>${q}</td><td>${c}</td></tr>`).join('')
@@ -211,8 +158,7 @@
   function renderChart(id, type, labels, datasets) {
     if (charts[id]) charts[id].destroy();
     charts[id] = new Chart(document.getElementById(id), {
-      type: type,
-      data: { labels, datasets },
+      type, data: { labels, datasets },
       options: {
         responsive: true,
         plugins: { legend: { labels: { color: '#cbd5e1' } } },
