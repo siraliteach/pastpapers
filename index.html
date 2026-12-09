@@ -451,5 +451,86 @@
             answerModalObj.show();
         }
     </script>
+    <!-- Supabase Tracking Script -->
+<script src="https://jsdelivr.net"></script>
+<script>
+  const SUPABASE_URL = 'YAHAN_APNA_PROJECT_URL_DALEIN';
+  const SUPABASE_ANON_KEY = 'https://xxamvjawryrhncbbtgxe.supabase.co';
+  const db = supabase.createClient(SUPABASE_URL, sb_publishable_RDTceRLyOT-kekjAkgmTgw__cSQ5nwI);
+
+  let visitorId = localStorage.getItem('examsearch_visitor_id');
+  let isReturning = true;
+  if (!visitorId) {
+    visitorId = 'vis_' + Math.random().toString(36).substr(2, 9) + Date.now();
+    localStorage.setItem('examsearch_visitor_id', visitorId);
+    isReturning = false;
+  }
+
+  function getDeviceType() {
+    const ua = navigator.userAgent;
+    if (/tablet|ipad|playbook|silk/i.test(ua)) return 'Tablet';
+    if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry/i.test(ua)) return 'Mobile';
+    return 'Desktop';
+  }
+
+  async function trackEvent(data) {
+    try {
+      await db.from('search_logs').insert([{
+        visitor_id: visitorId,
+        is_returning: isReturning,
+        device: getDeviceType(),
+        referrer: document.referrer || 'Direct',
+        ...data
+      }]);
+    } catch (err) {
+      console.error('Analytics Error:', err);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    trackEvent({ event_type: 'page_view' });
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target.tagName === 'SELECT') {
+      const label = e.target.options[e.target.selectedIndex]?.text || e.target.value;
+      trackEvent({ event_type: 'action', action_name: 'Filter: ' + label });
+    }
+  });
+
+  let searchTimeout;
+  document.addEventListener('input', (e) => {
+    if (e.target.type === 'search' || e.target.type === 'text') {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const query = e.target.value.trim();
+        if (query.length > 2) {
+          trackEvent({ event_type: 'search', search_query: query.toLowerCase() });
+        }
+      }, 1200);
+    }
+  });
+
+  let modalOpenTime = null;
+  let currentQuestionTitle = '';
+  const observer = new MutationObserver(() => {
+    const modalHeading = document.querySelector('#answerModal h5, .modal h5, [id*="modal"] h5');
+    if (modalHeading && modalHeading.offsetParent !== null) {
+      const title = modalHeading.innerText.trim();
+      if (title && title !== currentQuestionTitle) {
+        currentQuestionTitle = title;
+        modalOpenTime = Date.now();
+        trackEvent({ event_type: 'modal_open', item_title: title });
+      }
+    } else if (modalOpenTime !== null) {
+      const duration = Math.round((Date.now() - modalOpenTime) / 1000);
+      trackEvent({ event_type: 'modal_close', item_title: currentQuestionTitle, duration_sec: duration });
+      modalOpenTime = null;
+      currentQuestionTitle = '';
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+</script>
+
 </body>
 </html>
