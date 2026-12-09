@@ -27,7 +27,6 @@
 <body>
 
 <div class="container">
-  <!-- SIMPLE PASSWORD LOGIN -->
   <div id="loginSection" class="login-box">
     <h2 style="margin-top:0;">🔒 Dashboard Password</h2>
     <input type="password" id="passInput" placeholder="Password dalein (admin123)">
@@ -35,7 +34,6 @@
     <p id="errMsg" style="color:#f87171; font-size:14px;"></p>
   </div>
 
-  <!-- MAIN DASHBOARD -->
   <div id="dashboardSection" class="hidden">
     <div class="header">
       <h1 style="margin:0; font-size:20px;">📊 ExamSearch Market Value Dashboard</h1>
@@ -70,11 +68,9 @@
 </div>
 
 <script>
-  // 1. APNA URL AUR PUBLISHABLE KEY YAHAN DALEIN
+  // APNA URL AUR PUBLISHABLE KEY YAHAN DALEIN
   const SUPABASE_URL = 'https://xxamvjawryrhncbbtgxe.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_RDTceRLyOT-kekjAkgmTgw__cSQ5nwI';
-  
-  // 2. APNA DASHBOARD PASSWORD (Aap isay badal bhi saktay hain)
   const DASHBOARD_PASSWORD = 'admin123';
 
   let db = null;
@@ -90,7 +86,7 @@
       alert('Error: Aapne abhi tak SUPABASE_URL sahi nahi dala hai!');
       return;
     }
-    db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     document.getElementById('loginSection').classList.add('hidden');
     document.getElementById('dashboardSection').classList.remove('hidden');
     loadData();
