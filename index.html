@@ -3,42 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamSearch Pakistan - Board Past Papers, Notes & Video Solutions</title>
-    <meta name="description" content="Search Karachi Board, Federal Board, and Punjab Board past papers, repeated questions by year, solved PDFs, diagrams, and video lectures.">
+    <title>ExamSearch Pakistan - Board Past Papers & Notes</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         body { background-color: #f8f9fa; color: #212529; display: flex; flex-direction: column; min-height: 100vh; }
-        .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; }
         .hero-section { background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%); border-bottom: 1px solid #e3e6ea; }
         .search-input-group { max-width: 720px; margin: 0 auto; }
-        .search-input { border-radius: 50px 0 0 50px !important; padding: 14px 24px; border-right: none; font-size: 1.05rem; }
-        .search-input:focus { box-shadow: none; border-color: #0d6efd; }
+        .search-input { border-radius: 50px 0 0 50px !important; padding: 14px 24px; border-right: none; }
         .search-icon-btn { border-radius: 0 50px 50px 0 !important; background: #fff; border: 1px solid #ced4da; border-left: none; padding-right: 22px; color: #0d6efd; }
-        .question-card { border: 1px solid #e5e7eb; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .question-card { border: 1px solid #e5e7eb; transition: 0.2s; }
         .question-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.07) !important; }
-        .ans-text-box { background-color: #f8f9fa; border-left: 4px solid #0d6efd; white-space: pre-wrap; line-height: 1.7; font-size: 0.98rem; }
-        .media-frame { width: 100%; height: 430px; border-radius: 8px; border: 1px solid #dee2e6; }
+        .ans-text-box { background-color: #f8f9fa; border-left: 4px solid #0d6efd; white-space: pre-wrap; line-height: 1.7; }
+        .media-frame { width: 100%; height: 420px; border-radius: 8px; border: 1px solid #dee2e6; }
         footer { margin-top: auto; }
     </style>
 </head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MK22S2SS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
 
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand text-primary" href="index.html">
-                <i class="bi bi-mortarboard-fill me-1"></i>Exam<span class="text-danger">Search</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <a class="navbar-brand text-primary" href="index.html"><i class="bi bi-mortarboard-fill me-1"></i>Exam<span class="text-danger">Search</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                     <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
@@ -47,12 +35,8 @@
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6" id="activeCriteriaText">
-                        <i class="bi bi-funnel-fill me-1"></i> Loading Index...
-                    </span>
-                    <button class="btn btn-outline-primary btn-sm fw-semibold" onclick="openCriteriaModal()">
-                        <i class="bi bi-sliders me-1"></i> Change Criteria
-                    </button>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="activeCriteriaText">Loading Index...</span>
+                    <button class="btn btn-outline-primary btn-sm fw-semibold" onclick="openCriteriaModal()">Change Criteria</button>
                 </div>
             </div>
         </div>
@@ -61,100 +45,51 @@
     <section class="hero-section py-5">
         <div class="container text-center">
             <h1 class="display-5 fw-bold text-dark mb-2">Board Exam Past Paper Search</h1>
-            <p class="lead text-secondary mb-4">Find repeated questions by year, solved PDFs, labeled diagrams &amp; video explanations</p>
+            <p class="lead text-secondary mb-4">Repeated questions by year, solved PDFs, diagrams & video lectures</p>
             <div class="input-group search-input-group shadow-sm rounded-pill">
-                <input type="text" id="searchInput" class="form-control search-input" placeholder="Search question, topic, or exam year (e.g., Newton, 2024)..." onkeyup="filterResults()">
+                <input type="text" id="searchInput" class="form-control search-input" placeholder="Search question, topic, or year..." onkeyup="filterResults()">
                 <span class="input-group-text search-icon-btn"><i class="bi bi-search fs-5"></i></span>
             </div>
         </div>
     </section>
 
     <main class="container my-4" style="max-width: 900px;">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <span class="text-muted small fw-semibold" id="resultStats"></span>
+            <span class="text-muted small" id="pageIndicator"></span>
         </div>
-        <div id="resultsList" class="mb-5"></div>
+        
+        <div id="resultsList" class="mb-4"></div>
 
-        <h4 class="fw-bold mb-3 border-start border-4 border-primary ps-3">Supported Boards &amp; Syllabi</h4>
+        <!-- Pagination Controls (Auto-hides if total items <= ITEMS_PER_PAGE) -->
+        <nav aria-label="Search results pagination" id="paginationWrapper" class="d-none mb-5">
+            <ul class="pagination justify-content-center flex-wrap" id="paginationControls"></ul>
+        </nav>
+
+        <h4 class="fw-bold mb-3 border-start border-4 border-primary ps-3">Supported Boards</h4>
         <div class="row g-3 mb-5">
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary fw-bold"><i class="bi bi-building me-1"></i> Karachi Board</h5>
-                        <p class="card-text text-secondary small">BSEK &amp; BIEK 10-year repeated questions, derivations, and numericals for 9th, 10th, 11th &amp; 12th classes.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary fw-bold"><i class="bi bi-award me-1"></i> Federal Board</h5>
-                        <p class="card-text text-secondary small">FBISE SLO-based conceptual questions, diagrams, and chapter-wise past paper solutions for SSC &amp; HSSC.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary fw-bold"><i class="bi bi-book me-1"></i> Punjab Boards</h5>
-                        <p class="card-text text-secondary small">Important theorems, long questions, and solved notes for Lahore, Rawalpindi, Multan &amp; Faisalabad boards.</p>
-                    </div>
-                </div>
-            </div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><h5 class="text-primary fw-bold">Karachi Board</h5><p class="text-secondary small mb-0">BSEK & BIEK 10-year repeated questions, derivations & numericals for 9th to 12th.</p></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><h5 class="text-primary fw-bold">Federal Board</h5><p class="text-secondary small mb-0">FBISE SLO-based conceptual questions, diagrams & solutions for SSC & HSSC.</p></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><h5 class="text-primary fw-bold">Punjab Boards</h5><p class="text-secondary small mb-0">Important theorems, long questions & solved notes for Lahore, Rawalpindi & Multan.</p></div></div></div>
         </div>
 
         <div class="card border-0 shadow-sm mb-5">
             <div class="card-body p-4">
-                <h3 class="fw-bold h4 mb-3">How Repeated Past Papers Help You Score 90%+ in Board Exams</h3>
-                <p class="text-secondary">
-                    Analyzing the last 10 years of Matric and Intermediate board examinations in Pakistan shows that nearly 70% of descriptive questions and numerical problems repeat from core syllabus topics. <strong>ExamSearch</strong> groups identical questions from multiple years into one clean result so you can focus on high-priority topics first.
-                </p>
-                <ul class="text-secondary mb-3">
-                    <li><strong>Written Explanations:</strong> Exam-ready definitions and derivations with clear headings.</li>
-                    <li><strong>Visual Diagrams:</strong> High-resolution labeled diagrams for Physics, Chemistry, and Biology.</li>
-                    <li><strong>Video Lectures &amp; PDFs:</strong> Step-by-step video walkthroughs and downloadable notes inside a single popup.</li>
-                </ul>
-                <a href="guides.html" class="btn btn-primary btn-sm fw-semibold">Explore Study Guides &amp; Exam Tips <i class="bi bi-arrow-right ms-1"></i></a>
+                <h3 class="fw-bold h4 mb-3">How Repeated Past Papers Help You Score 90%+</h3>
+                <p class="text-secondary">Analyzing the last 10 years of Matric and Inter board exams shows that nearly 70% of descriptive questions repeat from core topics. <strong>ExamSearch</strong> groups identical questions from multiple years into one clean result with written answers, labeled diagrams, PDF notes, and video lectures.</p>
+                <a href="guides.html" class="btn btn-primary btn-sm fw-semibold">Read Study Guides</a>
             </div>
         </div>
 
         <h4 class="fw-bold mb-3 border-start border-4 border-primary ps-3">Frequently Asked Questions</h4>
         <div class="accordion shadow-sm mb-4" id="faqAccordion">
             <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                        Are these past papers updated according to the latest syllabus?
-                    </button>
-                </h2>
-                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body text-secondary small">
-                        Yes, our database is regularly updated after every annual board examination to include the newest exam years and latest syllabus topics.
-                    </div>
-                </div>
+                <h2 class="accordion-header"><button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Are these past papers updated according to the latest syllabus?</button></h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body text-secondary small">Yes, our database is regularly updated after every annual board examination.</div></div>
             </div>
             <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                        How do I switch my Board, Class, or Subject?
-                    </button>
-                </h2>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body text-secondary small">
-                        Simply click the <strong>"Change Criteria"</strong> button in the top navigation bar anytime to select a different Board, Class, or Subject without refreshing the page.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                        Can I view diagrams, PDFs, and videos on my mobile phone?
-                    </button>
-                </h2>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body text-secondary small">
-                        Yes! ExamSearch is built with a mobile-first responsive layout. Clicking "Show Answer" opens all available text, images, PDFs, and videos smoothly on any screen size.
-                    </div>
-                </div>
+                <h2 class="accordion-header"><button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How do I switch my Board, Class, or Subject?</button></h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-secondary small">Click the Change Criteria button in the top navigation bar anytime without refreshing the page.</div></div>
             </div>
         </div>
     </main>
@@ -173,29 +108,25 @@
         </div>
     </footer>
 
-    <div class="modal fade" id="criteriaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal fade" id="criteriaModal" data-bs-backdrop="static" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title fw-bold"><i class="bi bi-funnel me-2"></i>Select Your Study Criteria</h5>
-                </div>
+                <div class="modal-header bg-primary text-white"><h5 class="modal-title fw-bold">Select Study Criteria</h5></div>
                 <div class="modal-body p-4">
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Educational Board</label>
-                        <select id="boardSelect" class="form-select" onchange="updateClassDropdown()"></select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Class / Grade</label>
-                        <select id="classSelect" class="form-select" onchange="updateSubjectDropdown()"></select>
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label fw-semibold">Subject</label>
-                        <select id="subjectSelect" class="form-select"></select>
-                    </div>
-                    <button class="btn btn-primary w-100 py-2 fw-bold" id="loadBtn" onclick="applyCriteria()">
-                        Show Questions <i class="bi bi-arrow-right-circle ms-1"></i>
-                    </button>
+                    <div class="mb-3"><label class="form-label fw-semibold">Board</label><select id="boardSelect" class="form-select" onchange="updateClassDropdown()"></select></div>
+                    <div class="mb-3"><label class="form-label fw-semibold">Class</label><select id="classSelect" class="form-select" onchange="updateSubjectDropdown()"></select></div>
+                    <div class="mb-4"><label class="form-label fw-semibold">Subject</label><select id="subjectSelect" class="form-select"></select></div>
+                    <button class="btn btn-primary w-100 py-2 fw-bold" id="loadBtn" onclick="applyCriteria()">Show Questions</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="questionPdfModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light"><h5 class="modal-title fw-bold" id="qPdfModalTitle">Question Document</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body p-3"><iframe id="qPdfFrame" class="media-frame" src=""></iframe></div>
             </div>
         </div>
     </div>
@@ -204,32 +135,15 @@
         <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header bg-light">
-                    <div>
-                        <h5 class="modal-title fw-bold text-dark" id="modalQuestionTitle"></h5>
-                        <span class="badge bg-warning text-dark mt-1" id="modalYears"></span>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div><h5 class="modal-title fw-bold" id="modalQuestionTitle"></h5><span class="badge bg-warning text-dark mt-1" id="modalYears"></span></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <div id="secText" class="mb-4 d-none">
-                        <h6 class="text-primary fw-bold text-uppercase small mb-2"><i class="bi bi-file-text me-1"></i> Explanation / Answer</h6>
-                        <div id="ansTextContent" class="p-3 rounded ans-text-box"></div>
-                    </div>
-                    <div id="secImage" class="mb-4 d-none">
-                        <h6 class="text-primary fw-bold text-uppercase small mb-2"><i class="bi bi-image me-1"></i> Diagram / Image</h6>
-                        <img id="ansImageContent" class="img-fluid rounded border" src="" alt="Answer Diagram">
-                    </div>
-                    <div id="secVideo" class="mb-4 d-none">
-                        <h6 class="text-primary fw-bold text-uppercase small mb-2"><i class="bi bi-youtube me-1"></i> Video Lecture</h6>
-                        <iframe id="ansVideoFrame" class="media-frame" src="" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div id="secPdf" class="mb-2 d-none">
-                        <h6 class="text-primary fw-bold text-uppercase small mb-2"><i class="bi bi-file-earmark-pdf me-1"></i> PDF Notes</h6>
-                        <iframe id="ansPdfFrame" class="media-frame" src=""></iframe>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                    <div id="secQRef" class="mb-4 d-none"><h6 class="text-secondary fw-bold small">QUESTION REFERENCE</h6><img id="qRefImage" class="img-fluid rounded border mb-2 d-none" src="" alt="Question Image"><iframe id="qRefPdf" class="media-frame d-none" src=""></iframe></div>
+                    <div id="secText" class="mb-4 d-none"><h6 class="text-primary fw-bold small">EXPLANATION / ANSWER</h6><div id="ansTextContent" class="p-3 rounded ans-text-box"></div></div>
+                    <div id="secImage" class="mb-4 d-none"><h6 class="text-primary fw-bold small">ANSWER DIAGRAM / IMAGE</h6><img id="ansImageContent" class="img-fluid rounded border" src="" alt="Diagram"></div>
+                    <div id="secVideo" class="mb-4 d-none"><h6 class="text-primary fw-bold small">VIDEO LECTURE</h6><iframe id="ansVideoFrame" class="media-frame" src="" frameborder="0" allowfullscreen></iframe></div>
+                    <div id="secPdf" class="mb-2 d-none"><h6 class="text-primary fw-bold small">ANSWER PDF NOTES</h6><iframe id="ansPdfFrame" class="media-frame" src=""></iframe></div>
                 </div>
             </div>
         </div>
@@ -238,15 +152,18 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.getElementById("yearSpan").innerText = new Date().getFullYear();
-
+        
         // =========================================================================
-        // APNI GOOGLE SHEET KA INDEX CSV LINK YAHAN PASTE KAREIN:
+        // CONFIGURATION:
         const INDEX_CSV_URL = "YOUR_INDEX_TAB_CSV_LINK_HERE";
+        const ITEMS_PER_PAGE = 10; // Har page par 10 sawalat show honge (Pagination rule)
         // =========================================================================
 
         let indexData = [];
         let currentTabQuestions = [];
-        let criteriaModalObj, answerModalObj;
+        let filteredQuestions = [];
+        let currentPage = 1;
+        let criteriaModalObj, answerModalObj, qPdfModalObj;
 
         function getTabCsvUrl(gid) {
             const urlObj = new URL(INDEX_CSV_URL);
@@ -259,284 +176,233 @@
         window.onload = function() {
             criteriaModalObj = new bootstrap.Modal(document.getElementById('criteriaModal'));
             answerModalObj = new bootstrap.Modal(document.getElementById('answerModal'));
+            qPdfModalObj = new bootstrap.Modal(document.getElementById('questionPdfModal'));
 
-            document.getElementById('answerModal').addEventListener('hidden.bs.modal', function () {
+            document.getElementById('answerModal').addEventListener('hidden.bs.modal', () => {
                 document.getElementById("ansVideoFrame").src = "";
                 document.getElementById("ansPdfFrame").src = "";
+                document.getElementById("qRefPdf").src = "";
+            });
+            document.getElementById('questionPdfModal').addEventListener('hidden.bs.modal', () => {
+                document.getElementById("qPdfFrame").src = "";
             });
 
             criteriaModalObj.show();
-
-            if (INDEX_CSV_URL === "YOUR_INDEX_TAB_CSV_LINK_HERE") {
-                alert("Please paste your Google Sheet Index CSV link in the code first!");
-                return;
-            }
+            if (INDEX_CSV_URL === "YOUR_INDEX_TAB_CSV_LINK_HERE") return;
 
             Papa.parse(INDEX_CSV_URL, {
-                download: true,
-                header: true,
-                skipEmptyLines: true,
+                download: true, header: true, skipEmptyLines: true,
                 complete: function(results) {
                     indexData = results.data;
-                    document.getElementById("activeCriteriaText").innerHTML = `<i class="bi bi-funnel-fill me-1"></i> Select Criteria`;
+                    document.getElementById("activeCriteriaText").innerText = "Select Criteria";
                     populateBoards();
-                },
-                error: function() {
-                    document.getElementById("activeCriteriaText").innerText = "Error loading Index!";
                 }
             });
         };
 
         function populateBoards() {
-            const boards = [...new Set(indexData.map(item => item.Board?.trim()).filter(Boolean))];
-            const boardSel = document.getElementById("boardSelect");
-            boardSel.innerHTML = boards.map(b => `<option value="${b}">${b}</option>`).join("");
+            const boards = [...new Set(indexData.map(i => i.Board?.trim()).filter(Boolean))];
+            document.getElementById("boardSelect").innerHTML = boards.map(b => `<option value="${b}">${b}</option>`).join("");
             updateClassDropdown();
         }
-
         function updateClassDropdown() {
             const b = document.getElementById("boardSelect").value;
-            const classes = [...new Set(indexData.filter(item => item.Board?.trim() === b).map(item => item.Class?.trim()).filter(Boolean))];
-            const classSel = document.getElementById("classSelect");
-            classSel.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join("");
+            const classes = [...new Set(indexData.filter(i => i.Board?.trim() === b).map(i => i.Class?.trim()).filter(Boolean))];
+            document.getElementById("classSelect").innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join("");
             updateSubjectDropdown();
         }
-
         function updateSubjectDropdown() {
             const b = document.getElementById("boardSelect").value;
             const c = document.getElementById("classSelect").value;
-            const subjects = [...new Set(indexData.filter(item => item.Board?.trim() === b && item.Class?.trim() === c).map(item => item.Subject?.trim()).filter(Boolean))];
-            const subSel = document.getElementById("subjectSelect");
-            subSel.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+            const subjects = [...new Set(indexData.filter(i => i.Board?.trim() === b && i.Class?.trim() === c).map(i => i.Subject?.trim()).filter(Boolean))];
+            document.getElementById("subjectSelect").innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
         }
-
-        function openCriteriaModal() {
-            criteriaModalObj.show();
-        }
+        function openCriteriaModal() { criteriaModalObj.show(); }
 
         function applyCriteria() {
-            const b = document.getElementById("boardSelect").value;
-            const c = document.getElementById("classSelect").value;
-            const s = document.getElementById("subjectSelect").value;
-
-            const matchedRow = indexData.find(item =>
-                item.Board?.trim() === b &&
-                item.Class?.trim() === c &&
-                item.Subject?.trim() === s
-            );
-
-            if (!matchedRow || !matchedRow.Tab_GID) {
-                alert("Tab GID not found in Index sheet for this selection!");
-                return;
-            }
+            const b = document.getElementById("boardSelect").value, c = document.getElementById("classSelect").value, s = document.getElementById("subjectSelect").value;
+            const matched = indexData.find(i => i.Board?.trim() === b && i.Class?.trim() === c && i.Subject?.trim() === s);
+            if (!matched || !matched.Tab_GID) { alert("Tab GID not found!"); return; }
 
             const loadBtn = document.getElementById("loadBtn");
-            loadBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Loading...`;
-            loadBtn.disabled = true;
+            loadBtn.innerText = "Loading..."; loadBtn.disabled = true;
 
-            const targetTabUrl = getTabCsvUrl(matchedRow.Tab_GID);
-
-            Papa.parse(targetTabUrl, {
-                download: true,
-                header: true,
-                skipEmptyLines: true,
+            Papa.parse(getTabCsvUrl(matched.Tab_GID), {
+                download: true, header: true, skipEmptyLines: true,
                 complete: function(results) {
                     currentTabQuestions = results.data;
-                    document.getElementById("activeCriteriaText").innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ${b} &bull; ${c} &bull; ${s}`;
+                    filteredQuestions = [...currentTabQuestions];
+                    currentPage = 1;
+                    document.getElementById("activeCriteriaText").innerText = `${b} • ${c} • ${s}`;
                     criteriaModalObj.hide();
                     document.getElementById("searchInput").value = "";
-                    loadBtn.innerHTML = `Show Questions <i class="bi bi-arrow-right-circle ms-1"></i>`;
-                    loadBtn.disabled = false;
-                    renderResults(currentTabQuestions);
-                },
-                error: function() {
-                    alert("Error loading data for this subject tab!");
-                    loadBtn.innerHTML = `Show Questions <i class="bi bi-arrow-right-circle ms-1"></i>`;
-                    loadBtn.disabled = false;
+                    loadBtn.innerText = "Show Questions"; loadBtn.disabled = false;
+                    renderPaginatedResults();
                 }
             });
         }
 
         function filterResults() {
-            const query = document.getElementById("searchInput").value.toLowerCase();
-            const searched = currentTabQuestions.filter(item =>
-                (item.Question_Topic && item.Question_Topic.toLowerCase().includes(query)) ||
-                (item.Years && item.Years.toLowerCase().includes(query))
+            const q = document.getElementById("searchInput").value.toLowerCase();
+            filteredQuestions = currentTabQuestions.filter(i =>
+                (i.Question_Topic && i.Question_Topic.toLowerCase().includes(q)) ||
+                (i.Years && i.Years.toLowerCase().includes(q))
             );
-            renderResults(searched);
+            currentPage = 1; // Search karne par page 1 par reset karein
+            renderPaginatedResults();
         }
 
-        function renderResults(list) {
-            const container = document.getElementById("resultsList");
-            document.getElementById("resultStats").innerText = `Showing ${list.length} question(s)`;
-            container.innerHTML = "";
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredQuestions.length / ITEMS_PER_PAGE);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderPaginatedResults();
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
 
-            if (list.length === 0) {
+        function renderPaginatedResults() {
+            const container = document.getElementById("resultsList");
+            const totalItems = filteredQuestions.length;
+            const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+
+            if (totalItems === 0) {
+                document.getElementById("resultStats").innerText = "Showing 0 question(s)";
+                document.getElementById("pageIndicator").innerText = "";
+                document.getElementById("paginationWrapper").classList.add("d-none");
                 container.innerHTML = `<div class="alert alert-light border text-center text-muted">No matching questions found.</div>`;
                 return;
             }
 
-            list.forEach((item) => {
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalItems);
+            const pageItems = filteredQuestions.slice(startIndex, endIndex);
+
+            document.getElementById("resultStats").innerText = `Showing ${startIndex + 1}–${endIndex} of ${totalItems} question(s)`;
+            document.getElementById("pageIndicator").innerText = totalPages > 1 ? `Page ${currentPage} of ${totalPages}` : "";
+            container.innerHTML = "";
+
+            pageItems.forEach(item => {
+                const qImg = item.Question_Image_URL?.trim();
+                const qPdf = item.Question_PDF_URL?.trim();
+                const qImgHtml = qImg ? `<div class="mb-3"><img src="${formatDriveUrl(qImg, 'image')}" class="img-fluid rounded border" style="max-height:280px;" alt="Question Image" loading="lazy"></div>` : "";
+                const qPdfBtnHtml = qPdf ? `<button class="btn btn-outline-secondary btn-sm fw-semibold" onclick='openQuestionPdf(${JSON.stringify(item.Question_Topic || "Question").replace(/'/g, "&#39;")}, ${JSON.stringify(qPdf).replace(/'/g, "&#39;")})'><i class="bi bi-file-earmark-pdf me-1"></i>View Question PDF</button>` : "";
+                
                 const card = document.createElement("div");
                 card.className = "card question-card shadow-sm mb-3";
                 card.innerHTML = `
                     <div class="card-body">
-                        <h5 class="card-title text-primary fw-bold mb-3">${item.Question_Topic || "Untitled Question"}</h5>
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
-                                <i class="bi bi-calendar-event me-1"></i> Asked in: ${item.Years || "N/A"}
-                            </span>
-                            <button class="btn btn-primary btn-sm fw-semibold px-3" onclick='openAnswerPopup(${JSON.stringify(item).replace(/'/g, "&#39;")})'>
-                                <i class="bi bi-eye me-1"></i> Show Answer
-                            </button>
+                        <h5 class="card-title text-primary fw-bold mb-2">${item.Question_Topic || "Untitled"}</h5>
+                        ${qImgHtml}
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2">
+                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">Asked in: ${item.Years || "N/A"}</span>
+                            <div class="d-flex gap-2 flex-wrap">
+                                ${qPdfBtnHtml}
+                                <button class="btn btn-primary btn-sm fw-semibold px-3" onclick='openAnswerPopup(${JSON.stringify(item).replace(/'/g, "&#39;")})'>Show Answer</button>
+                            </div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
                 container.appendChild(card);
             });
+
+            renderPaginationControls(totalPages);
+        }
+
+        function renderPaginationControls(totalPages) {
+            const wrapper = document.getElementById("paginationWrapper");
+            const controls = document.getElementById("paginationControls");
+
+            if (totalPages <= 1) {
+                wrapper.classList.add("d-none");
+                controls.innerHTML = "";
+                return;
+            }
+
+            wrapper.classList.remove("d-none");
+            let html = "";
+
+            // Previous Button
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <button class="page-link" onclick="goToPage(${currentPage - 1})">&laquo; Previous</button>
+                     </li>`;
+
+            // Smart Page Window (Max 5 numbered buttons visible)
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            if (endPage - startPage < 4) {
+                startPage = Math.max(1, endPage - 4);
+            }
+
+            if (startPage > 1) {
+                html += `<li class="page-item"><button class="page-link" onclick="goToPage(1)">1</button></li>`;
+                if (startPage > 2) html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+
+            for (let p = startPage; p <= endPage; p++) {
+                html += `<li class="page-item ${p === currentPage ? 'active' : ''}">
+                            <button class="page-link" onclick="goToPage(${p})">${p}</button>
+                         </li>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                html += `<li class="page-item"><button class="page-link" onclick="goToPage(${totalPages})">${totalPages}</button></li>`;
+            }
+
+            // Next Button
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <button class="page-link" onclick="goToPage(${currentPage + 1})">Next &raquo;</button>
+                     </li>`;
+
+            controls.innerHTML = html;
         }
 
         function formatYoutubeUrl(url) {
             if (!url) return "";
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
+            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
             return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : url;
         }
-
         function formatDriveUrl(url, type) {
             if (!url) return "";
-            const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-            if (driveMatch && driveMatch[1]) {
-                const fileId = driveMatch[1];
-                return type === "image" 
-                    ? `https://drive.google.com/uc?export=view&id=${fileId}` 
-                    : `https://drive.google.com/file/d/${fileId}/preview`;
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                return type === "image" ? `https://drive.google.com/uc?export=view&id=${match[1]}` : `https://drive.google.com/file/d/${match[1]}/preview`;
             }
             return url;
+        }
+
+        function openQuestionPdf(title, pdfUrl) {
+            document.getElementById("qPdfModalTitle").innerText = title || "Question Document";
+            document.getElementById("qPdfFrame").src = formatDriveUrl(pdfUrl, "pdf");
+            qPdfModalObj.show();
         }
 
         function openAnswerPopup(item) {
             document.getElementById("modalQuestionTitle").innerText = item.Question_Topic || "";
             document.getElementById("modalYears").innerText = `Exam Years: ${item.Years || "N/A"}`;
+            const qImg = item.Question_Image_URL?.trim(), qPdf = item.Question_PDF_URL?.trim();
+            document.getElementById("secQRef").classList.toggle("d-none", !qImg && !qPdf);
+            document.getElementById("qRefImage").classList.toggle("d-none", !qImg);
+            document.getElementById("qRefImage").src = qImg ? formatDriveUrl(qImg, "image") : "";
+            document.getElementById("qRefPdf").classList.toggle("d-none", !qPdf);
+            document.getElementById("qRefPdf").src = qPdf ? formatDriveUrl(qPdf, "pdf") : "";
 
             const text = item.Answer_Text?.trim();
-            if (text) {
-                document.getElementById("ansTextContent").innerText = text;
-                document.getElementById("secText").classList.remove("d-none");
-            } else {
-                document.getElementById("secText").classList.add("d-none");
-            }
+            document.getElementById("secText").classList.toggle("d-none", !text);
+            if (text) document.getElementById("ansTextContent").innerText = text;
 
             const img = item.Image_URL?.trim();
-            if (img) {
-                document.getElementById("ansImageContent").src = formatDriveUrl(img, "image");
-                document.getElementById("secImage").classList.remove("d-none");
-            } else {
-                document.getElementById("secImage").classList.add("d-none");
-                document.getElementById("ansImageContent").src = "";
-            }
+            document.getElementById("secImage").classList.toggle("d-none", !img);
+            document.getElementById("ansImageContent").src = img ? formatDriveUrl(img, "image") : "";
 
             const vid = item.Video_URL?.trim();
-            if (vid) {
-                document.getElementById("ansVideoFrame").src = formatYoutubeUrl(vid);
-                document.getElementById("secVideo").classList.remove("d-none");
-            } else {
-                document.getElementById("secVideo").classList.add("d-none");
-                document.getElementById("ansVideoFrame").src = "";
-            }
+            document.getElementById("secVideo").classList.toggle("d-none", !vid);
+            document.getElementById("ansVideoFrame").src = vid ? formatYoutubeUrl(vid) : "";
 
             const pdf = item.PDF_URL?.trim();
-            if (pdf) {
-                document.getElementById("ansPdfFrame").src = formatDriveUrl(pdf, "pdf");
-                document.getElementById("secPdf").classList.remove("d-none");
-            } else {
-                document.getElementById("secPdf").classList.add("d-none");
-                document.getElementById("ansPdfFrame").src = "";
-            }
-
+            document.getElementById("secPdf").classList.toggle("d-none", !pdf);
+            document.getElementById("ansPdfFrame").src = pdf ? formatDriveUrl(pdf, "pdf") : "";
             answerModalObj.show();
         }
     </script>
-    <!-- Supabase Tracking Script -->
-<script src="https://jsdelivr.net"></script>
-<script>
-  const SUPABASE_URL = 'YAHAN_APNA_PROJECT_URL_DALEIN';
-  const SUPABASE_ANON_KEY = 'https://xxamvjawryrhncbbtgxe.supabase.co';
-  const db = supabase.createClient(SUPABASE_URL, sb_publishable_RDTceRLyOT-kekjAkgmTgw__cSQ5nwI);
-
-  let visitorId = localStorage.getItem('examsearch_visitor_id');
-  let isReturning = true;
-  if (!visitorId) {
-    visitorId = 'vis_' + Math.random().toString(36).substr(2, 9) + Date.now();
-    localStorage.setItem('examsearch_visitor_id', visitorId);
-    isReturning = false;
-  }
-
-  function getDeviceType() {
-    const ua = navigator.userAgent;
-    if (/tablet|ipad|playbook|silk/i.test(ua)) return 'Tablet';
-    if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry/i.test(ua)) return 'Mobile';
-    return 'Desktop';
-  }
-
-  async function trackEvent(data) {
-    try {
-      await db.from('search_logs').insert([{
-        visitor_id: visitorId,
-        is_returning: isReturning,
-        device: getDeviceType(),
-        referrer: document.referrer || 'Direct',
-        ...data
-      }]);
-    } catch (err) {
-      console.error('Analytics Error:', err);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    trackEvent({ event_type: 'page_view' });
-  });
-
-  document.addEventListener('change', (e) => {
-    if (e.target.tagName === 'SELECT') {
-      const label = e.target.options[e.target.selectedIndex]?.text || e.target.value;
-      trackEvent({ event_type: 'action', action_name: 'Filter: ' + label });
-    }
-  });
-
-  let searchTimeout;
-  document.addEventListener('input', (e) => {
-    if (e.target.type === 'search' || e.target.type === 'text') {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        const query = e.target.value.trim();
-        if (query.length > 2) {
-          trackEvent({ event_type: 'search', search_query: query.toLowerCase() });
-        }
-      }, 1200);
-    }
-  });
-
-  let modalOpenTime = null;
-  let currentQuestionTitle = '';
-  const observer = new MutationObserver(() => {
-    const modalHeading = document.querySelector('#answerModal h5, .modal h5, [id*="modal"] h5');
-    if (modalHeading && modalHeading.offsetParent !== null) {
-      const title = modalHeading.innerText.trim();
-      if (title && title !== currentQuestionTitle) {
-        currentQuestionTitle = title;
-        modalOpenTime = Date.now();
-        trackEvent({ event_type: 'modal_open', item_title: title });
-      }
-    } else if (modalOpenTime !== null) {
-      const duration = Math.round((Date.now() - modalOpenTime) / 1000);
-      trackEvent({ event_type: 'modal_close', item_title: currentQuestionTitle, duration_sec: duration });
-      modalOpenTime = null;
-      currentQuestionTitle = '';
-    }
-  });
-  observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-</script>
-
 </body>
 </html>
